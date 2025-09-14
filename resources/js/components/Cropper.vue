@@ -6,6 +6,10 @@
             v-if="image"
             ref="clipper"
             :stencil-props="configs || {}"
+            :defaultSize="({imageSize, visibleArea}) => ({
+              width: (visibleArea || imageSize).width,
+              height: (visibleArea || imageSize).height,
+            })"
             :src="imageUrl"
           />
         </div>
